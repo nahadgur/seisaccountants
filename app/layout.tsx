@@ -1,8 +1,8 @@
 // app/layout.tsx
 import type { Metadata, Viewport } from 'next';
-import Script from 'next/script';
 import { Inter, PT_Serif } from 'next/font/google';
 import './globals.css';
+import { ConsentBanner } from '@/components/ConsentBanner';
 import { siteConfig } from '@/data/site';
 import { services } from '@/data/services';
 
@@ -217,20 +217,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
  type="application/ld+json"
  dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
  />
- {siteConfig.gaId && (
- <>
- <Script
- strategy="afterInteractive"
- src={`https://www.googletagmanager.com/gtag/js?id=${siteConfig.gaId}`}
- />
- <Script id="ga-inline" strategy="afterInteractive">
- {`window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', '${siteConfig.gaId}');`}
- </Script>
- </>
- )}
+ <ConsentBanner />
  {children}
  </body>
  </html>

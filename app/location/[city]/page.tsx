@@ -9,14 +9,15 @@ import CityPageClient from '@/components/CityPageClient';
 import GeoSchema from '@/components/GeoSchema';
 
 interface Props {
- params: { city: string };
+ params: Promise<{ city: string }>;
 }
 
 export async function generateStaticParams() {
  return Object.keys(locationProfiles).map(slug => ({ city: slug }));
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params: paramsPromise }: Props): Promise<Metadata> {
+  const params = await paramsPromise;
  const profile = locationProfiles[params.city];
  const cityName = getCityBySlug(params.city);
  if (!profile || !cityName) return {};
@@ -42,7 +43,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  };
 }
 
-export default function CityPage({ params }: Props) {
+export default async function CityPage({ params: paramsPromise }: Props) {
+  const params = await paramsPromise;
  const profile = locationProfiles[params.city];
  const cityName = getCityBySlug(params.city);
  if (!profile || !cityName) notFound();

@@ -1,4 +1,5 @@
 'use client';
+import type { JSX } from 'react';
 
 // app/tools/seis-diagnostic/SeisDiagnosticClient.tsx
 // SEIS Diagnostic, Companies House lookup + automatic SEIS/EIS rules check.

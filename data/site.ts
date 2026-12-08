@@ -5,7 +5,7 @@ export const siteConfig = {
   "url": "https://www.seisaccountants.co.uk",
   "description": "SEIS and EIS accountants for UK founders. Advance assurance, share issuance, SEIS1/EIS1 compliance, and investor certificates. Fixed written quotes, no obligation.",
   "contactEmail": "hello@seisaccountants.co.uk",
-  "gaId": "G-XXXXXXXXXX"
+  "gaId": ""
 };
 
 // Testimonials deliberately removed, we do not publish fabricated reviews.

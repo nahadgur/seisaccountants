@@ -11,7 +11,7 @@ import { buildBreadcrumbSchema } from '@/lib/breadcrumbs';
 import BlogArticleClient from './BlogArticleClient';
 
 interface Props {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }
 
 // Drafts are excluded from static generation: a draft slug returns notFound.
@@ -19,7 +19,8 @@ export function generateStaticParams() {
   return blogArticles.filter((a) => !a.draft).map((a) => ({ slug: a.slug }));
 }
 
-export function generateMetadata({ params }: Props): Metadata {
+export async function generateMetadata({ params: paramsPromise }: Props): Promise<Metadata> {
+  const params = await paramsPromise;
   const article = getArticleBySlug(params.slug);
   if (!article) return {};
 
@@ -56,7 +57,8 @@ export function generateMetadata({ params }: Props): Metadata {
   };
 }
 
-export default function BlogArticlePage({ params }: Props) {
+export default async function BlogArticlePage({ params: paramsPromise }: Props) {
+  const params = await paramsPromise;
   const article = getArticleBySlug(params.slug);
   // Drafts are not statically generated and should not render: treat as missing.
   if (!article || article.draft) notFound();

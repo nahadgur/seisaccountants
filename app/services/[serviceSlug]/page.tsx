@@ -12,14 +12,15 @@ import { buildBreadcrumbSchema } from '@/lib/breadcrumbs';
 import ServicePageClient from './ServicePageClient';
 
 interface Props {
- params: { serviceSlug: string };
+ params: Promise<{ serviceSlug: string }>;
 }
 
 export function generateStaticParams() {
  return services.map(s => ({ serviceSlug: s.slug }));
 }
 
-export function generateMetadata({ params }: Props): Metadata {
+export async function generateMetadata({ params: paramsPromise }: Props): Promise<Metadata> {
+  const params = await paramsPromise;
  const service = getServiceBySlug(params.serviceSlug);
  if (!service) return {};
 
@@ -52,7 +53,8 @@ export function generateMetadata({ params }: Props): Metadata {
  };
 }
 
-export default function ServicePage({ params }: Props) {
+export default async function ServicePage({ params: paramsPromise }: Props) {
+  const params = await paramsPromise;
  const service = getServiceBySlug(params.serviceSlug);
  if (!service) notFound();
 

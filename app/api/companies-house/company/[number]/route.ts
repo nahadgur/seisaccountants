@@ -10,10 +10,11 @@ import { runDiagnostic } from '@/lib/seisDiagnostic';
 export const runtime = 'nodejs';
 
 interface RouteContext {
- params: { number: string };
+ params: Promise<{ number: string }>;
 }
 
-export async function GET(_request: Request, { params }: RouteContext) {
+export async function GET(_request: Request, { params: paramsPromise }: RouteContext) {
+  const params = await paramsPromise;
  const number = (params.number || '').trim();
  if (!number) {
  return NextResponse.json({ error: 'Missing company number.' }, { status: 400 });

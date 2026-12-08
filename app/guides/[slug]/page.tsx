@@ -8,14 +8,15 @@ import { siteConfig } from '@/data/site';
 import GuidePageClient from '@/components/GuidePageClient';
 
 interface Props {
- params: { slug: string };
+ params: Promise<{ slug: string }>;
 }
 
 export async function generateStaticParams() {
  return guides.map(g => ({ slug: g.slug }));
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params: paramsPromise }: Props): Promise<Metadata> {
+  const params = await paramsPromise;
  const guide = getGuideBySlug(params.slug);
  if (!guide) return {};
  const imageUrl = `${siteConfig.url}${guide.featuredImage}`;
@@ -40,7 +41,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  };
 }
 
-export default function GuidePage({ params }: Props) {
+export default async function GuidePage({ params: paramsPromise }: Props) {
+  const params = await paramsPromise;
  const guide = getGuideBySlug(params.slug);
  if (!guide) notFound();
 
